@@ -1,16 +1,22 @@
 {
-  "Group": "GilloDaby",
-  "Name": "Fullbright Mod",
-  "Version": "1.1.1",
-  "Description": "Fullbright lighting boost (always max brightness)",
-  "Authors": [
-    { "Name": "GilloDaby" }
-  ],
-  "Website": "",
-  "ServerVersion": "*",
-  "Dependencies": {},
-  "OptionalDependencies": {},
-  "DisabledByDefault": false,
-  "Main": "com.gillodaby.fullbright.FullbrightPlugin",
-  "IncludesAssetPack": true
+    "Group":  "GilloDaby",
+    "Name":  "Fullbright Mod",
+    "Version":  "5.0.0",
+    "Description":  "Fullbright lighting boost (always max brightness)",
+    "Authors":  [
+                    {
+                        "Name":  "GilloDaby"
+                    }
+                ],
+    "Website":  "",
+    "ServerVersion":  "2026.02.17-255364b8e",
+    "Dependencies":  {
+
+                     },
+    "OptionalDependencies":  {
+
+                             },
+    "DisabledByDefault":  false,
+    "Main":  "com.gillodaby.fullbright.FullbrightPlugin",
+    "IncludesAssetPack":  true
 }

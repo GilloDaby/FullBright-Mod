@@ -4,7 +4,6 @@ import com.hypixel.hytale.assetstore.AssetUpdateQuery;
 import com.hypixel.hytale.assetstore.map.BlockTypeAssetMap;
 import com.hypixel.hytale.event.EventBus;
 import com.hypixel.hytale.protocol.ColorLight;
-import com.hypixel.hytale.protocol.Packet;
 import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.asset.type.blocktype.BlockTypePacketGenerator;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
@@ -14,6 +13,7 @@ import com.hypixel.hytale.server.core.universe.world.events.AllWorldsLoadedEvent
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 
 import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.util.Locale;
 import java.util.Map;
 import java.util.HashMap;
@@ -209,10 +209,8 @@ public final class Fullbright {
             if (universe == null) return;
 
             BlockTypePacketGenerator generator = new BlockTypePacketGenerator();
-            Packet packet = generator.generateUpdatePacket(BlockType.getAssetMap(), changed, AssetUpdateQuery.DEFAULT);
-            if (packet != null) {
-                universe.broadcastPacket(packet);
-            }
+            Object packet = generator.generateUpdatePacket(BlockType.getAssetMap(), changed, AssetUpdateQuery.DEFAULT);
+            broadcastPacket(universe, packet);
         } catch (Throwable t) {
             System.out.println("[Fullbright] Failed to broadcast block updates: " + t.getMessage());
         }
@@ -241,6 +239,32 @@ public final class Fullbright {
 
         if (refreshed > 0) {
             System.out.println("[Fullbright] Lighting refresh requested for " + refreshed + " world(s).");
+        }
+    }
+
+    private static void broadcastPacket(Universe universe, Object packet) {
+        if (universe == null || packet == null) {
+            return;
+        }
+
+        try {
+            for (Method method : universe.getClass().getMethods()) {
+                if (!"broadcastPacket".equals(method.getName())) {
+                    continue;
+                }
+                if (method.getParameterCount() != 1) {
+                    continue;
+                }
+
+                Class<?> parameterType = method.getParameterTypes()[0];
+                if (parameterType.isInstance(packet)) {
+                    method.invoke(universe, packet);
+                    return;
+                }
+            }
+            System.out.println("[Fullbright] No compatible broadcastPacket overload for packet type: " + packet.getClass().getName());
+        } catch (Throwable t) {
+            System.out.println("[Fullbright] Failed to broadcast packet: " + t.getMessage());
         }
     }
 }
