@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'com.gillodaby'
-version = '5.0.0'
+version = '5.0.1'
 
 // Produce a JAR named after the mod for clarity
 tasks.named('jar') {
@@ -32,10 +32,11 @@ tasks.withType(JavaCompile).configureEach {
 
 repositories {
     mavenCentral()
+    maven { url 'https://maven.hytale.com/pre-release' }
 }
 
 dependencies {
-    // Use compileOnly for server API (adjust path if your HytaleServer.jar is located elsewhere)
-    compileOnly files("../libs/HytaleServer.jar")
+    // The Hytale server API of Update 8 (0.8.0-pre.8), from the pre-release maven
+    compileOnly 'com.hypixel.hytale:Server:0.8.0-pre.8'
 }
 
